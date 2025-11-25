@@ -1,0 +1,102 @@
+{% extends "layout.html" %}
+
+{% block title %}Edit Event{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h1 class="display-6 fw-bold">Edit Event</h1>
+        <a href="{{ url_for('main.events_index') }}" class="btn btn-outline-secondary">← Back to Calendar</a>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <form method="post">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Event Title</label>
+                    <input type="text" name="title" id="title" class="form-control" value="{{ event.title }}"
+                        placeholder="Enter event title" required />
+                </div>
+
+                <div class="mb-3">
+                    <label for="description" class="form-label">Description</label>
+                    <textarea name="description" id="description" class="form-control" rows="4"
+                        placeholder="Enter event description (optional)">{{ event.description or '' }}</textarea>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="start_date" class="form-label">Start Date & Time</label>
+                        <input type="datetime-local" name="start_date" id="start_date" class="form-control"
+                            value="{{ event.start_date.strftime('%Y-%m-%dT%H:%M') }}" required />
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label for="end_date" class="form-label">End Date & Time</label>
+                        <input type="datetime-local" name="end_date" id="end_date" class="form-control"
+                            value="{{ event.end_date.strftime('%Y-%m-%dT%H:%M') }}" required />
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="location" class="form-label">Location</label>
+                    <input type="text" name="location" id="location" class="form-control"
+                        value="{{ event.location or '' }}" placeholder="Enter location (optional)" />
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="category" class="form-label">Category</label>
+                        <select name="category" id="category" class="form-select">
+                            <option value="General" {% if event.category=='General' %}selected{% endif %}>General
+                            </option>
+                            <option value="Work" {% if event.category=='Work' %}selected{% endif %}>Work</option>
+                            <option value="Personal" {% if event.category=='Personal' %}selected{% endif %}>Personal
+                            </option>
+                            <option value="Meeting" {% if event.category=='Meeting' %}selected{% endif %}>Meeting
+                            </option>
+                            <option value="Holiday" {% if event.category=='Holiday' %}selected{% endif %}>Holiday
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <div class="form-check mt-4">
+                            <input type="checkbox" name="is_all_day" id="is_all_day" class="form-check-input" {% if
+                                event.is_all_day %}checked{% endif %} />
+                            <label for="is_all_day" class="form-check-label">All Day Event</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
+                    <a href="{{ url_for('main.events_index') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary px-5">Save Changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Real-time validation
+    const startDateInput = document.getElementById('start_date');
+    const endDateInput = document.getElementById('end_date');
+
+    function validateDates() {
+        const startDate = new Date(startDateInput.value);
+        const endDate = new Date(endDateInput.value);
+
+        if (startDate && endDate && startDate >= endDate) {
+            endDateInput.setCustomValidity('End date must be after start date');
+        } else {
+            endDateInput.setCustomValidity('');
+        }
+    }
+
+    startDateInput.addEventListener('change', validateDates);
+    endDateInput.addEventListener('change', validateDates);
+</script>
+{% endblock %}

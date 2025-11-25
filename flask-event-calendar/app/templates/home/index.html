@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h1 class="display-3 fw-bold mb-4">Event Calendar</h1>
+        <p class="lead mb-5">A proof-of-concept Flask web application demonstrating API handling, calendar
+            functionality, and comprehensive data validation.</p>
+        <div class="d-flex gap-3 justify-content-center">
+            <a href="{{ url_for('main.events_index') }}" class="btn btn-primary btn-lg px-5">
+                📅 View Calendar
+            </a>
+            <a href="/api/events" target="_blank" class="btn btn-outline-primary btn-lg px-5">
+                📚 API Documentation
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="features-section mt-5">
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">🔌</div>
+                <h3>RESTful API</h3>
+                <p>Full CRUD operations with proper HTTP status codes, validation, and error handling</p>
+                <ul class="feature-list">
+                    <li>GET /api/events - List all events</li>
+                    <li>POST /api/events - Create event</li>
+                    <li>PUT /api/events/{id} - Update event</li>
+                    <li>DELETE /api/events/{id} - Delete event</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">📆</div>
+                <h3>Calendar Functionality</h3>
+                <p>Interactive calendar with FullCalendar.js integration</p>
+                <ul class="feature-list">
+                    <li>Month, week, and day views</li>
+                    <li>Event creation and editing</li>
+                    <li>Color-coded categories</li>
+                    <li>Drag-and-drop support</li>
+                </ul>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Data Validation</h3>
+                <p>Multi-layer validation ensuring data integrity</p>
+                <ul class="feature-list">
+                    <li>Client-side validation</li>
+                    <li>Server-side validation</li>
+                    <li>Marshmallow schemas</li>
+                    <li>Database constraints</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="tech-stack-section mt-5">
+    <h2 class="text-center mb-4">Technology Stack</h2>
+    <div class="row g-3">
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">Flask 3.0</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">SQLAlchemy</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">Marshmallow</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">FullCalendar.js</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">SQLite</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">Flask-RESTful</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">Bootstrap 5</div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <div class="tech-badge">Jinja2 Templates</div>
+        </div>
+    </div>
+</div>
+{% endblock %}
