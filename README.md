@@ -13,24 +13,7 @@ A modern, full-featured event calendar web application built with Flask. This is
 
 </div>
 
----
 
-## 📸 Screenshots
-
-<div align="center">
-
-### Home Page
-![Home Page](https://raw.githubusercontent.com/z1000biker/flaskeventcalendarapp/main/docs/screenshots/home.png)
-
-### Interactive Calendar
-![Calendar View](https://raw.githubusercontent.com/z1000biker/flaskeventcalendarapp/main/docs/screenshots/calendar.png)
-
-### Event Management
-![Create Event](https://raw.githubusercontent.com/z1000biker/flaskeventcalendarapp/main/docs/screenshots/create.png)
-
-</div>
-
----
 
 ## ✨ Features
 
